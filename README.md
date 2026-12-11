@@ -10,24 +10,18 @@ To respect copyright, problem statements are not included — only my own soluti
 - Test Runner: Vitest
 - Git Hook: Husky (runs tests on pre-commit)
 - CI: GitHub Actions
+- Bundler: Vite
 - Package Manager: pnpm
 
 ## Structure
 
-```
-/src
-  /0001-two-sum
-    ├─ two-sum.test.ts
-    /solutions
-      ├─ one-pass-hash-map.ts
-      ├─ two-loop-brute-force.ts
-      ├─ two-pass-hash-map.ts
-```
+Each problem lives in its own folder under `src/` and may include any of the following.
 
-Each problem folder may contain:
 - Multiple solution approaches
 - Unit tests
 - Time and space complexity analysis
+
+See [Architecture](docs/ARCHITECTURE.md) for the folder layout and test setup.
 
 ## What I Focus On
 
