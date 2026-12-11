@@ -1,9 +1,5 @@
 import { runTest } from '../utils/test'
 
-import javascriptSort from './solutions/javascript-sort'
-import twoPointersMerge from './solutions/two-pointers-merge'
-import binarySearchPartition from './solutions/binary-search-partition'
-
 runTest(
     {
         id: 4,
@@ -15,8 +11,8 @@ runTest(
                 validate: ({ nums1, nums2 }) => {
                     const m = nums1.length, n = nums2.length
                     return m >= 0 && m <=1000 &&
-                      n >= 0 && n <= 1000 &&
-                      m + n >= 1 && m + n <= 1000
+                        n >= 0 && n <= 1000 &&
+                        m + n >= 1 && m + n <= 1000
                 }
             },
             {
@@ -52,15 +48,10 @@ runTest(
                 },
                 expected: 9
             }
-        ],
-        solutions: [
-            { name: 'javascript-sort', fn: javascriptSort },
-            { name: 'two-pointers-merge', fn: twoPointersMerge },
-            { name: 'binary-search-partition', fn: binarySearchPartition }
         ]
     },
-    (solution, { input, expected }, expect) => {
-        const result = solution.fn(input.nums1, input.nums2)
+    (solution: (nums1: number[], nums2: number[]) => number, { input, expected }, expect) => {
+        const result = solution(input.nums1, input.nums2)
         expect(result).toEqual(expected)
     }
 )

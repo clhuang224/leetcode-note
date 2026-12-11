@@ -1,7 +1,3 @@
-import twoLoopsWithSet from './solutions/two-loops-with-set'
-import slidingWindow from './solutions/sliding-window'
-import dynamicProgramming from './solutions/dynamic-programming'
-
 import { runTest } from '../utils/test'
 
 runTest(
@@ -50,15 +46,10 @@ runTest(
                 input: 'dvdf',
                 expected: 3
             }
-        ],
-        solutions: [
-            { name: 'two-loops-with-set', fn: twoLoopsWithSet },
-            { name: 'sliding-window', fn: slidingWindow },
-            { name: 'dynamic-programming', fn: dynamicProgramming }
         ]
     },
-    (solution, { input, expected }, expect) => {
-        const result = solution.fn(input)
+    (solution: (s: string) => number, { input, expected }, expect) => {
+        const result = solution(input)
         expect(result).toBe(expected)
     }
 )

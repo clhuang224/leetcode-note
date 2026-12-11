@@ -1,9 +1,5 @@
 import { runTest } from '../utils/test'
 
-import twoLoopBruteForce from './solutions/two-loop-brute-force'
-import onePassHashMap from './solutions/one-pass-hash-map'
-import twoPassHashMap from './solutions/two-pass-hash-map'
-
 runTest(
     {
         id: 1,
@@ -56,15 +52,10 @@ runTest(
                 },
                 expected: [-1, -1]
             }
-        ],
-        solutions: [
-            { name: 'two-loop brute force', fn: twoLoopBruteForce },
-            { name: 'two-pass hash map', fn: twoPassHashMap },
-            { name: 'one-pass hash map', fn: onePassHashMap }
         ]
     },
-    (solution, { input, expected }, expect) => {
-        const result = solution.fn(input.nums, input.target)
+    (solution: (nums: number[], target: number) => [number, number], { input, expected }, expect) => {
+        const result = solution(input.nums, input.target)
         expect(result).toEqual(expected)
     }
 )

@@ -1,7 +1,3 @@
-import hashMap from './solutions/hash-map'
-import unpairedSet from './solutions/unpaired-set'
-import mathSum from './solutions/math-sum'
-import exclusiveOr from './solutions/exclusive-or'
 import { runTest } from '../utils/test'
 
 runTest(
@@ -50,16 +46,10 @@ runTest(
                 input: [1],
                 expected: 1
             }
-        ],
-        solutions: [
-            { name: 'hash-map', fn: hashMap },
-            { name: 'unpaired-set', fn: unpairedSet },
-            { name: 'math-sum', fn: mathSum },
-            { name: 'exclusive-or', fn: exclusiveOr }
         ]
     },
-    (solution, { input, expected }, expect) => {
-        const result = solution.fn(input)
+    (solution: (nums: number[]) => number, { input, expected }, expect) => {
+        const result = solution(input)
         expect(result).toBe(expected)
     }
 )

@@ -1,9 +1,5 @@
 import { runTest } from '../utils/test'
 
-import spliceAndPush from './solutions/splice-and-push'
-import twoPointersFillZeroes from './solutions/two-pointers-fill-zeroes'
-import twoPointersSwap from './solutions/two-pointers-swap'
-
 runTest(
     {
         id: 283,
@@ -42,16 +38,11 @@ runTest(
                 input: [0, 0, 1],
                 expected: [1, 0, 0]
             }
-        ],
-        solutions: [
-            { name: 'splice-and-push', fn: spliceAndPush },
-            { name: 'two-pointers-fill-zeroes', fn: twoPointersFillZeroes },
-            { name: 'two-pointers-swap', fn: twoPointersSwap },
         ]
     },
-    (solution, { input, expected }, expect) => {
+    (solution: (nums: number[]) => void, { input, expected }, expect) => {
         const result = [...input]
-        solution.fn(result)
+        solution(result)
         expect(result).toEqual(expected)
     }
 )

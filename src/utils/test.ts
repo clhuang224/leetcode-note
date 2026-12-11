@@ -11,24 +11,33 @@ interface Constraint<I, O> {
     validate: (input: I, expected: O) => boolean
 }
 
-export interface Solution<F extends (...args: never[]) => unknown = (...args: never[]) => unknown> {
+interface Solution<F> {
     name: string
     fn: F
 }
 
-interface TestConfig<I, O, S extends Solution> {
+interface TestConfig<I, O> {
     id: number,
     title: string,
     difficulty: 'easy' | 'medium' | 'hard',
     constraints: Constraint<I, O>[]
     cases: Case<I, O>[]
-    solutions: S[]
 }
 
-export function runTest<I, O, S extends Solution>(
-    config: TestConfig<I, O, S>,
+const allSolutions = import.meta.glob('../*-*/solutions/*.ts', { eager: true, import: 'default' })
+
+function getSolutions<F>(id: number): Solution<F>[] {
+    const keys = Object.keys(allSolutions).filter((el) => el.startsWith(`../${id.toString().padStart(4, '0')}-`))
+    return keys.map((key) => ({
+        name: key.split('/').pop()?.replace('.ts', '') || '',
+        fn: allSolutions[key] as F
+    }))
+}
+
+export function runTest<I, O, F>(
+    config: TestConfig<I, O>,
     check: (
-        solution: S,
+        solution: F,
         testCase: Case<I, O>,
         expect: ExpectStatic
     ) => void
@@ -45,11 +54,11 @@ export function runTest<I, O, S extends Solution>(
                 })
             }
         })
-        for (const solution of config.solutions) {
+        for (const solution of getSolutions<F>(config.id)) {
             describe(solution.name, () => {
                 for (const c of config.cases) {
                     it(c.name, () => {
-                        check(solution, c, expect)
+                        check(solution.fn, c, expect)
                     })
                 }
             })

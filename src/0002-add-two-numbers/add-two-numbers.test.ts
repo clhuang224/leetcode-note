@@ -1,10 +1,6 @@
-import nestedRecursion from './solutions/nested-recursion'
-import recursionWithCarry from './solutions/recursion-with-carry'
-import iteration from './solutions/iteration'
-import branchlessIteration from './solutions/branchless-iteration'
-
-import { arrayToList, listToArray } from '../utils/list-node'
 import { runTest } from '../utils/test'
+import type { ListNode } from '../utils/list-node'
+import { arrayToList, listToArray } from '../utils/list-node'
 
 runTest(
     {
@@ -50,16 +46,10 @@ runTest(
                 },
                 expected: [8, 9, 9, 9, 0, 0, 0, 1],
             }
-        ],
-        solutions: [
-            { name: 'nested recursion', fn: nestedRecursion },
-            { name: 'recursion with carry', fn: recursionWithCarry },
-            { name: 'iteration', fn: iteration },
-            { name: 'branchless iteration', fn: branchlessIteration }
         ]
     },
-    (solution, { input, expected }, expect) => {
-        const result = listToArray(solution.fn(arrayToList(input.list1), arrayToList(input.list2)))
+    (solution: (l1: ListNode | null, l2: ListNode | null) => ListNode | null, { input, expected }, expect) => {
+        const result = listToArray(solution(arrayToList(input.list1), arrayToList(input.list2)))
         expect(result).toEqual(expected)
     }
 )
