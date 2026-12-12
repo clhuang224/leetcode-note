@@ -26,6 +26,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the folder layout and test setup.
 ## What I Focus On
 
 Rather than solving as many problems as possible, I focus on:
+
 - Readable and maintainable code
 - Clear time and space complexity analysis
 - Testability
