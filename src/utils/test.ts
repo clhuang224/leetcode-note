@@ -16,12 +16,13 @@ interface Solution<F> {
   fn: F
 }
 
-interface TestConfig<I, O> {
+interface Config<I, O, F> {
   id: number
   title: string
   difficulty: 'easy' | 'medium' | 'hard'
   constraints: Constraint<I, O>[]
   cases: Case<I, O>[]
+  check: (solution: F, testCase: Case<I, O>, expect: ExpectStatic) => void
 }
 
 const allSolutions = import.meta.glob('../*-*/solutions/*.ts', { eager: true, import: 'default' })
@@ -36,10 +37,7 @@ function getSolutions<F>(id: number): Solution<F>[] {
   }))
 }
 
-export function runTest<I, O, F>(
-  config: TestConfig<I, O>,
-  check: (solution: F, testCase: Case<I, O>, expect: ExpectStatic) => void
-) {
+export function runTest<I, O, F>(config: Config<I, O, F>) {
   describe(`${config.id.toString().padStart(4, '0')} - ${config.title}`, () => {
     describe('constraints', () => {
       for (const c of config.cases) {
@@ -56,7 +54,7 @@ export function runTest<I, O, F>(
       describe(solution.name, () => {
         for (const c of config.cases) {
           it(c.name, () => {
-            check(solution.fn, c, expect)
+            config.check(solution.fn, c, expect)
           })
         }
       })
