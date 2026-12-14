@@ -1,7 +1,7 @@
 /**
  * Majority Element - Boyer-Moore Majority Vote Algorithm
  * 
- * 假設長度為 n 的陣列中，k 的數量大於 n / 2；
+ * 假設長度為 n 的陣列中，過半數 k 的數量大於 n / 2；
  * 當選取兩兩相異的 pair，可能為 (k, a) 或 (a, b)；
  * 刪掉這兩個值之後，k 在新的陣列中的數量必然大於 (n - 2) / 2。
  * 以此特性，可以持續刪除兩兩相異的 pair，直到陣列中只剩下相同的數值，即為 k。
