@@ -4,6 +4,7 @@ interface Case<I, O> {
   name: string
   input: I
   expected: O
+  allowedTle?: string[]
 }
 
 interface Constraint<I, O> {
@@ -23,6 +24,7 @@ interface Config<I, O, F> {
   constraints: Constraint<I, O>[]
   cases: Case<I, O>[]
   check: (solution: F, testCase: Case<I, O>, expect: ExpectStatic) => void
+  timeout?: number
 }
 
 const allSolutions = import.meta.glob('../*-*/solutions/*.ts', { eager: true, import: 'default' })
@@ -38,6 +40,8 @@ function getSolutions<F>(id: number): Solution<F>[] {
 }
 
 export function runTest<I, O, F>(config: Config<I, O, F>) {
+  const { timeout = 500 } = config
+
   describe(`${config.id.toString().padStart(4, '0')} - ${config.title}`, () => {
     describe('constraints', () => {
       for (const c of config.cases) {
@@ -53,8 +57,13 @@ export function runTest<I, O, F>(config: Config<I, O, F>) {
     for (const solution of getSolutions<F>(config.id)) {
       describe(solution.name, () => {
         for (const c of config.cases) {
-          it(c.name, () => {
+          it(c.name, { timeout }, () => {
+            const start = performance.now()
             config.check(solution.fn, c, expect)
+            const elapsedMs = performance.now() - start
+
+            if (c.allowedTle?.includes(solution.name)) return
+            expect(elapsedMs, `TLE: ${elapsedMs.toFixed(1)} ms`).toBeLessThanOrEqual(timeout)
           })
         }
       })
