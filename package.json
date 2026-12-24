@@ -14,7 +14,8 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "type:check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ls:solutions": "ls src/**/solutions/**.ts | awk -F'/' '!seen[$2]++ {print $2} {sub(/\\.ts$/, \"\", $NF); print \"  - \" $NF}'"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
