@@ -19,7 +19,8 @@ runTest({
     },
     {
       name: 's and words[i] consist of only lowercase English letters',
-      validate: ({ s, words }) => /^[a-z]*/g.test(s) && words.every((word) => /^[a-z]*/g.test(word))
+      validate: ({ s, words }) =>
+        /^[a-z]*$/g.test(s) && words.every((word) => /^[a-z]*$/g.test(word))
     }
   ],
   cases: [
@@ -45,10 +46,10 @@ runTest({
       name: 's is /w{49999}k/ and words has 5000 "wk"',
       input: { s: 'w'.repeat(49999).concat('k'), words: Array(5000).fill('wk') },
       expected: 5000,
-      allowedTle: ['three-pointers', 'each-match']
+      allowedTle: ['three-pointers', 'next-letter-pointers']
     }
   ],
-  check: (solution: (s: string, words: string[]) => boolean, { input, expected }, expect) => {
+  check: (solution: (s: string, words: string[]) => number, { input, expected }, expect) => {
     const result = solution(input.s, [...input.words])
     expect(result).toBe(expected)
   }
